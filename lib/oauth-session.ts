@@ -77,10 +77,10 @@ export async function refreshOAuthSession(
 ): Promise<OAuthTokens> {
 
   const url =
-    process.env.NEXT_PUBLIC_SUPABASE_URL;
+    process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
 
   const clientId =
-    process.env.OAUTH_CLIENT_ID;
+    process.env.OAUTH_CLIENT_ID?.trim();
 
   const clientSecret =
     process.env.OAUTH_CLIENT_SECRET;
@@ -139,8 +139,8 @@ export async function refreshOAuthSession(
 export async function verifyOAuthAccess(
   accessToken: string
 ) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
 
   if (!url || !key || !accessToken) {
     return null;
@@ -377,8 +377,8 @@ export async function deleteOAuthCookies() {
 
       if (stored) {
 
-        const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-        const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+        const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+        const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
 
         if (!url || !key) {
           throw new Error("Logout configuration missing");

@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
 
-  if (process.env.OAUTH_SESSION_ENABLED?.trim() !== "true" && !(process.env.NODE_ENV === "development" && process.env.OAUTH_LOCAL_TEST === "true")) {
+  if (process.env.OAUTH_SESSION_ENABLED?.trim() !== "true" && !(process.env.NODE_ENV === "development" && process.env.OAUTH_LOCAL_TEST?.trim() === "true")) {
     return NextResponse.json(
       { error: "OAuth sessions disabled" },
       {
@@ -17,10 +17,10 @@ export async function GET() {
   }
 
   const supabaseUrl =
-    process.env.NEXT_PUBLIC_SUPABASE_URL;
+    process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
 
   const clientId =
-    process.env.OAUTH_CLIENT_ID;
+    process.env.OAUTH_CLIENT_ID?.trim();
 
   if (!supabaseUrl || !clientId) {
     return NextResponse.json(

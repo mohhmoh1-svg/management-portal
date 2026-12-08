@@ -75,7 +75,7 @@ export async function GET(request: NextRequest) {
     process.env.OAUTH_SESSION_ENABLED?.trim() !== "true" &&
     !(
       process.env.NODE_ENV === "development" &&
-      process.env.OAUTH_LOCAL_TEST === "true"
+      process.env.OAUTH_LOCAL_TEST?.trim() === "true"
     )
   ) {
     return finish("OAuth sessions disabled", 503);
@@ -126,13 +126,13 @@ export async function GET(request: NextRequest) {
     }
 
     const supabaseUrl =
-      process.env.NEXT_PUBLIC_SUPABASE_URL;
+      process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
 
     const anonKey =
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
 
     const clientId =
-      process.env.OAUTH_CLIENT_ID;
+      process.env.OAUTH_CLIENT_ID?.trim();
 
     const clientSecret =
       process.env.OAUTH_CLIENT_SECRET;

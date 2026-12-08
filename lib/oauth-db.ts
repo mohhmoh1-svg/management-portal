@@ -1,4 +1,4 @@
-﻿import "server-only";
+import "server-only";
 
 import { Pool } from "pg";
 import { readFileSync } from "node:fs";
@@ -25,10 +25,10 @@ export function getOAuthDatabase(): Pool {
   }
 
   pool = new Pool({
-    host: process.env.OAUTH_DB_HOST,
-    port: Number(process.env.OAUTH_DB_PORT),
-    database: process.env.OAUTH_DB_NAME,
-    user: process.env.OAUTH_DB_USER,
+    host: process.env.OAUTH_DB_HOST?.trim(),
+    port: Number(process.env.OAUTH_DB_PORT?.trim()),
+    database: process.env.OAUTH_DB_NAME?.trim(),
+    user: process.env.OAUTH_DB_USER?.trim(),
     password: process.env.OAUTH_DB_PASSWORD,
 
     ssl: {

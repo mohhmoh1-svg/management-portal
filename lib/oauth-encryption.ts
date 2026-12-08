@@ -1,4 +1,4 @@
-﻿import "server-only";
+import "server-only";
 
 import {
   randomBytes,
@@ -7,7 +7,7 @@ import {
 } from "node:crypto";
 
 function getKey(): Buffer {
-  const value = process.env.OAUTH_ENCRYPTION_KEY;
+  const value = process.env.OAUTH_ENCRYPTION_KEY?.trim();
 
   if (!value) {
     throw new Error("Encryption key missing");

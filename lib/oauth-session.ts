@@ -451,3 +451,31 @@ export async function deleteOAuthCookies() {
   return globalLogoutCompleted;
 }
 
+
+export async function prepareGlobalLogout(): Promise<string | null> {
+
+  const cookieStore = await cookies();
+
+  const sessionId =
+    cookieStore.get(SESSION_COOKIE)?.value;
+
+  if (!sessionId || !/^[0-9a-f]{64}$/.test(sessionId)) {
+    return null;
+  }
+
+  const token = await createLogoutIntent(sessionId);
+
+  cookieStore.set("management_logout_session", sessionId, {
+    ...COOKIE_OPTIONS,
+    maxAge: 300
+  });
+
+  cookieStore.set("management_logout_intent", token, {
+    ...COOKIE_OPTIONS,
+    maxAge: 300
+  });
+
+  return token;
+}
+
+import { createLogoutIntent } from "./oauth-storage";

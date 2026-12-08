@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { supabase } from "../../lib/supabase";
 
 export default function LoginPage() {
@@ -8,6 +8,33 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+
+    const url = new URL(window.location.href);
+    const status = url.searchParams.get("logout");
+
+    if (status === "global-completed") {
+      setMessage("تم التحقق من تسجيل الخروج العام.");
+    }
+
+    if (status === "global-incomplete") {
+      setMessage(
+        "تعذر تأكيد تسجيل الخروج العام. قد تبقى جلسات أخرى نشطة."
+      );
+    }
+
+    if (status) {
+      url.searchParams.delete("logout");
+
+      window.history.replaceState(
+        window.history.state,
+        "",
+        url.pathname + url.search + url.hash
+      );
+    }
+
+  }, []);
 
   async function login(e: React.FormEvent) {
     e.preventDefault();

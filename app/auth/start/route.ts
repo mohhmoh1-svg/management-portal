@@ -1,4 +1,4 @@
-﻿import { randomBytes, createHash } from "node:crypto";
+import { randomBytes, createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -30,7 +30,9 @@ export async function GET() {
   }
 
   const redirectUri =
-    "http://localhost:3001/auth/callback";
+    (process.env.NODE_ENV === "production"
+      ? "https://management-portal-zeta.vercel.app/auth/callback"
+      : "http://localhost:3001/auth/callback");
 
   const state =
     randomBytes(32).toString("base64url");

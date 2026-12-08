@@ -245,3 +245,51 @@ export async function revokeAllStoredSessions(
 
   return Number(result.rows[0].revoked);
 }
+
+export async function createLogoutIntent(
+  sessionId: string
+): Promise<string> {
+
+  const token = randomBytes(32).toString("hex");
+
+  const tokenHash = createHash("sha256")
+    .update(token)
+    .digest("hex");
+
+  const result = await getOAuthDatabase().query(
+    `SELECT public.management_create_logout_intent(
+      $1, $2
+    ) AS created`,
+    [getSessionKey(sessionId), tokenHash]
+  );
+
+  if (result.rows[0]?.created !== true) {
+    throw new Error("Logout intent creation rejected");
+  }
+
+  return token;
+}
+
+export async function completeLogoutIntent(
+  sessionId: string,
+  token: string
+): Promise<boolean> {
+
+  if (!/^[0-9a-f]{64}$/.test(token)) {
+    return false;
+  }
+
+  const tokenHash = createHash("sha256")
+    .update(token)
+    .digest("hex");
+
+  const result = await getOAuthDatabase().query(
+    `SELECT public.management_complete_logout_intent(
+      $1, $2
+    ) AS completed`,
+    [getSessionKey(sessionId), tokenHash]
+  );
+
+  return result.rows[0]?.completed === true;
+}
+

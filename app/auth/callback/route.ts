@@ -1,4 +1,4 @@
-﻿import { verifyOAuthAccess, saveOAuthSession } from "../../../lib/oauth-session";
+import { verifyOAuthAccess, saveOAuthSession } from "../../../lib/oauth-session";
 import { timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -6,7 +6,9 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const CALLBACK =
-  "http://localhost:3001/auth/callback";
+  (process.env.NODE_ENV === "production"
+      ? "https://management-portal-zeta.vercel.app/auth/callback"
+      : "http://localhost:3001/auth/callback");
 
 function finish(
   result: string,

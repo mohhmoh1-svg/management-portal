@@ -6,24 +6,9 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
 
-  if (process.env.OAUTH_SESSION_ENABLED !== "true" && !(process.env.NODE_ENV === "development" && process.env.OAUTH_LOCAL_TEST === "true")) {
+  if (process.env.OAUTH_SESSION_ENABLED?.trim() !== "true" && !(process.env.NODE_ENV === "development" && process.env.OAUTH_LOCAL_TEST === "true")) {
     return NextResponse.json(
-      {
-        error: "OAuth sessions disabled",
-        diagnostics: {
-          version: "319.34.602",
-          flag_present:
-            process.env.OAUTH_SESSION_ENABLED !== undefined,
-          flag_exact_match:
-            process.env.OAUTH_SESSION_ENABLED === "true",
-          flag_trimmed_match:
-            process.env.OAUTH_SESSION_ENABLED?.trim() === "true",
-          flag_is_false:
-            process.env.OAUTH_SESSION_ENABLED === "false",
-          production:
-            process.env.NODE_ENV === "production"
-        }
-      },
+      { error: "OAuth sessions disabled" },
       {
         status: 503,
         headers: { "Cache-Control": "no-store" }

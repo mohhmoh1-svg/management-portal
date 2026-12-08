@@ -72,7 +72,7 @@ function equalState(
 export async function GET(request: NextRequest) {
 
   if (
-    process.env.OAUTH_SESSION_ENABLED !== "true" &&
+    process.env.OAUTH_SESSION_ENABLED?.trim() !== "true" &&
     !(
       process.env.NODE_ENV === "development" &&
       process.env.OAUTH_LOCAL_TEST === "true"
@@ -212,7 +212,7 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    if (process.env.OAUTH_SESSION_ENABLED !== "true") {
+    if (process.env.OAUTH_SESSION_ENABLED?.trim() !== "true") {
       return finish(
         "PASS: OAuth verified; session disabled",
         200,

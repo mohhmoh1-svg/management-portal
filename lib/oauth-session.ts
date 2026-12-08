@@ -1,4 +1,4 @@
-﻿import { revokeAllStoredSessions } from "./oauth-storage";
+import { revokeAllStoredSessions } from "./oauth-storage";
 import "server-only";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
@@ -39,7 +39,7 @@ export async function saveOAuthSession(
   tokens: OAuthTokens,
   userId: string
 ) {
-  if (process.env.OAUTH_SESSION_ENABLED !== "true") {
+  if (process.env.OAUTH_SESSION_ENABLED?.trim() !== "true") {
     throw new Error("OAuth sessions disabled");
   }
 
@@ -218,7 +218,7 @@ export async function readOAuthSession() {
   }
 
   if (
-    process.env.OAUTH_SESSION_ENABLED !== "true" ||
+    process.env.OAUTH_SESSION_ENABLED?.trim() !== "true" ||
     !sessionId ||
     !/^[0-9a-f]{64}$/.test(sessionId)
   ) {

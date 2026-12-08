@@ -1,4 +1,4 @@
-﻿import { readOAuthSession } from "../../lib/oauth-session";
+import { readOAuthSession } from "../../lib/oauth-session";
 import { createClient } from "../../lib/supabase-server";
 import { redirect } from "next/navigation";
 import { logout } from "../actions";
@@ -59,14 +59,17 @@ export default async function DashboardPage() {
     {
       name: "نظام الجمعية العائلية",
       allowed: access.systems.association,
+      url: "https://family-association-gamma.vercel.app",
     },
     {
       name: "نظام إدارة الأعمال",
       allowed: access.systems.business,
+      url: null,
     },
     {
       name: "نظام إدارة المنزل",
       allowed: access.systems.household,
+      url: "https://home-management-mu.vercel.app",
     },
   ];
 
@@ -112,6 +115,21 @@ export default async function DashboardPage() {
                 ? "مصرح بالوصول"
                 : "غير مصرح بالوصول"}
             </p>
+
+            {system.allowed === true && system.url && (
+              <a
+                href={system.url}
+                className="mt-5 block rounded-lg bg-blue-700 px-5 py-3 text-center font-bold text-white hover:bg-blue-800"
+              >
+                الدخول إلى النظام
+              </a>
+            )}
+
+            {system.allowed === true && !system.url && (
+              <div className="mt-5 rounded-lg bg-slate-100 px-5 py-3 text-center text-slate-600">
+                قيد التطوير
+              </div>
+            )}
           </div>
         ))}
       </div>

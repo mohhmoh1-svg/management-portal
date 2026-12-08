@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/oauth-db-test.cjs
+/oauth-storage-test.cjs

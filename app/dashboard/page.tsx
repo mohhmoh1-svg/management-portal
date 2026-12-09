@@ -69,7 +69,7 @@ export default async function DashboardPage() {
     {
       name: "نظام إدارة المنزل",
       allowed: access.systems.household,
-      url: "https://home-management-mu.vercel.app",
+      url: "https://home-management-mu.vercel.app/auth/start",
     },
   ];
 

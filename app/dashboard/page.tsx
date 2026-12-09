@@ -59,7 +59,7 @@ export default async function DashboardPage() {
     {
       name: "نظام الجمعية العائلية",
       allowed: access.systems.association,
-      url: "https://family-association-gamma.vercel.app",
+      url: "https://family-association-gamma.vercel.app/dashboard",
     },
     {
       name: "نظام إدارة الأعمال",

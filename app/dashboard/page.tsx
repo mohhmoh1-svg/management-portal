@@ -64,7 +64,7 @@ export default async function DashboardPage() {
     {
       name: "إدارة الأنشطة التجارية",
       allowed: access.systems.business,
-      url: null,
+      url: "https://business-management-livid.vercel.app/auth/start",
     },
     {
       name: "نظام إدارة المنزل",
